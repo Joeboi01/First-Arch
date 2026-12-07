@@ -1,0 +1,57 @@
+@font-face {
+  font-family: Poppins;
+  src: url('/bixol/poppins-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.fa-error-document { margin: 0; }
+.fa-error, .fa-error * { box-sizing: border-box; }
+.fa-error {
+  --fa-navy: #02154e;
+  --fa-blue: #0431b8;
+  min-height: 100svh;
+  color: var(--fa-navy);
+  background: #effaff;
+  font: 400 17px/1.6 system-ui, sans-serif;
+}
+.fa-error-header { background: #fff; border-bottom: 1px solid #d5e5f4; }
+.fa-error-brand {
+  display: flex; align-items: center; gap: 12px; width: fit-content;
+  margin-inline: max(20px, calc((100% - 1120px) / 2)); padding-block: 12px;
+  font: 700 20px/1.1 Poppins, system-ui, sans-serif;
+}
+.fa-error-brand small { display: block; margin-top: 4px; font: 600 13px/1.2 system-ui, sans-serif; }
+.fa-error a { color: inherit; text-decoration: none; }
+.fa-error-main {
+  display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(30px, 6vw, 90px);
+  width: min(1120px, 100% - 40px); min-height: calc(100svh - 65px); margin-inline: auto;
+  padding-block: clamp(54px, 9vw, 115px);
+}
+.fa-error-code {
+  display: inline-block; margin: 0 0 17px; padding: 4px 13px;
+  border-radius: 30px; color: var(--fa-blue); background: #d9f2ff; font-weight: 700;
+}
+.fa-error-copy h1 {
+  margin: 0; font: 700 clamp(38px, 5.6vw, 72px)/1.08 Poppins, system-ui, sans-serif;
+  letter-spacing: -.04em; text-wrap: balance;
+}
+.fa-error-description { max-width: 43ch; margin: 20px 0 0; color: #35456a; }
+.fa-error-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; margin-top: 27px; }
+.fa-error-actions a, .fa-error-actions button {
+  display: inline-flex; align-items: center; min-height: 46px; font: 700 15px/1.3 system-ui, sans-serif;
+}
+.fa-error-actions .fa-error-primary {
+  padding: 0 21px; border: 0; border-radius: 30px; background: var(--fa-blue); color: #fff;
+  text-decoration: none; cursor: pointer;
+}
+.fa-error-actions .fa-error-primary:hover { background: var(--fa-navy); }
+.fa-error-actions a:not(.fa-error-primary):hover { text-decoration: underline; }
+.fa-error :focus-visible { outline: 3px solid #1386c7; outline-offset: 4px; }
+.fa-error-photo { overflow: hidden; aspect-ratio: 5 / 4; border: 5px solid #fff; border-radius: 28px; background: #d9f2ff; }
+.fa-error-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 730px) {
+  .fa-error-main { grid-template-columns: 1fr; align-content: start; }
+  .fa-error-photo { aspect-ratio: 2 / 1; border-radius: 18px; }
+}

@@ -5,7 +5,7 @@ import { getContent } from '../lib/storage';
 import { articleDate, postHref } from '../lib/blog';
 import { imageSource, media, uploadedImagePattern, whatsApp } from '../lib/content';
 import QuoteForm from './quote-form';
-import { HeroSlider, MobileNavigation, SiteSearch } from './bixol-controls';
+import { HeroSlider, MobileNavigation } from './bixol-controls';
 import { ScrollMotion } from './scroll-motion';
 import { ClientMarquee } from './client-marquee';
 import './bixol.css';
@@ -55,7 +55,7 @@ function SocialLinks({ quote }) {
   </div>;
 }
 
-function Header({ business, quote, telephone, searchEntries, showBlog, showGallery }) {
+function Header({ business, quote, telephone, showBlog, showGallery }) {
   const links = navigation.filter(({ href }) => (href !== '#blog' || showBlog) && (href !== '#gallery' || showGallery));
   return <header className="bx-header">
     <div className="bx-info"><div className="bx-container bx-info-inner">
@@ -73,7 +73,6 @@ function Header({ business, quote, telephone, searchEntries, showBlog, showGalle
           {children && <ul>{children.map(([item, anchor]) => <li key={anchor}><a href={anchor}>{item}</a></li>)}</ul>}
         </li>)}</ul>
       </nav>
-      <SiteSearch entries={searchEntries} />
       <MobileNavigation links={links} />
     </div></div>
   </header>;
@@ -130,19 +129,11 @@ export default async function Home() {
     { image: 'upholstery', title: 'A Fresh Start', accent: 'For Your Home', description: 'Book house cleaning, deep cleaning or upholstery care with our team in Greater Banjul.' },
     { image: 'floor', title: 'A Cleaner Workplace', accent: 'For Your Team', description: 'Ask about scheduled workplace cleaning and one-off post-construction cleans.' },
   ];
-  const searchEntries = [
-    { label: 'About First Arch', href: '#about' }, { label: 'Contact and quotes', href: '#contact' },
-    ...services.map(({ title }, index) => ({ label: title, href: `#service-${index + 1}` })),
-    ...faq.map(({ question }, index) => ({ label: question, href: `#faq-${index + 1}` })),
-    ...gallery.map(({ title }, index) => ({ label: `Project: ${title}`, href: `#project-${index + 1}` })),
-    ...posts.map(({ title, slug }) => ({ label: title, href: postHref(slug) })),
-  ];
-
   return <div className="bixol-site" id="home">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
     <ScrollMotion />
     <a className="skip-link" href="#main">Skip to content</a>
-    <Header business={business} quote={quote} telephone={telephone} searchEntries={searchEntries} showBlog={posts.length > 0} showGallery={showGallery} />
+    <Header business={business} quote={quote} telephone={telephone} showBlog={posts.length > 0} showGallery={showGallery} />
     <main id="main">
       <HeroSlider slides={slides} hours={business.hours} showGallery={showGallery}>
         <QuoteForm phone={business.phone} services={services} businessName={business.name} />

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { Fragment, useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Menu, Pause, Play, Search, Settings } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Menu, Pause, Play, Settings } from 'lucide-react';
 import { imageSource, uploadedImagePattern } from '../lib/content';
 
 export function MobileNavigation({ links }) {
@@ -16,27 +16,6 @@ export function MobileNavigation({ links }) {
     <nav aria-label="Mobile navigation">{links.map(({ label, href }) => <a key={label} href={href}
       onClick={event => { event.currentTarget.closest('details').open = false; }}>{label}</a>)}</nav>
   </details>;
-}
-
-export function SiteSearch({ entries }) {
-  const [query, setQuery] = useState('');
-  const [isOpen, setOpen] = useState(false);
-  const results = query.trim() ? entries.filter(entry => entry.label.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 7) : [];
-  return <div className="bx-search" onBlur={event => {
-    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-  }} onKeyDown={event => {
-    if (event.key === 'Escape') setOpen(false);
-  }}>
-    <form role="search" onSubmit={event => { event.preventDefault(); setOpen(true); }}>
-      <input aria-label="Search the site" type="search" placeholder="Search" value={query}
-        onChange={event => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)} />
-      <button type="submit" aria-label="Show search results"><Search size={17} strokeWidth={3} /></button>
-    </form>
-    {isOpen && query.trim() && <ul className="bx-search-results">
-      {results.map(result => <li key={result.href}><a href={result.href} onClick={() => setOpen(false)}>{result.label}</a></li>)}
-      {!results.length && <li className="bx-no-results">No matches. <a href="#services" onClick={() => setOpen(false)}>Browse services</a></li>}
-    </ul>}
-  </div>;
 }
 
 export function HeroSlider({ slides, hours, showGallery, children }) {
