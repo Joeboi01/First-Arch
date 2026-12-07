@@ -3,14 +3,29 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import sharp from 'sharp';
-import { closeSession, hasSession, openSession } from '../../lib/auth';
+import { closeSession, hasSession, openSession, rotatePassword } from '../../lib/auth';
 import { imageUploadLimit } from '../../lib/content';
 import { saveContent, storeImage, validateContent } from '../../lib/storage';
 
 export async function login(_state, form) {
-  const error = await openSession(form.get('password'));
+  let error;
+  try {
+    error = await openSession(form.get('password'));
+  } catch {
+    return { error: 'Sign-in is temporarily unavailable. Try again shortly.' };
+  }
   if (error) return { error };
   redirect('/admin');
+}
+
+export async function changePassword(_state, form) {
+  try {
+    const error = await rotatePassword(form.get('currentPassword'), form.get('newPassword'), form.get('confirmation'));
+    return error ? { error } : { message: 'Password changed. Other admin sessions have been signed out.' };
+  } catch (error) {
+    if (error.code === 'P2021') return { error: 'Apply the latest CMS database migration to enable password changes.' };
+    return { error: 'Could not confirm the password change. If you were signed out, try signing in with your new password.' };
+  }
 }
 
 export async function logout() {

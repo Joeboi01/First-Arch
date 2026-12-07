@@ -20,6 +20,8 @@ npm run dev
 
 Open [the site](http://localhost:3000) and [the site admin](http://localhost:3000/admin). Sign in with your CMS password and choose a section to edit. Use **Testimonials** for client quotes and optional ratings or photos, **Past clients & logos** for company names, logos and optional websites, and **Blog posts** for summaries, articles, dates and covers. Photo fields accept PNG, JPEG, or WebP uploads up to 3 MB. Select **Publish changes** when the content is ready.
 
+Use **Settings → Change password** to update the admin password. Your current browser stays signed in, and existing sessions in other browsers expire. The CMS uses `CMS_PASSWORD` for the initial sign-in and a stored password hash after the first change. In local storage mode, back up `data/admin-password` alongside the other CMS files.
+
 In **Project gallery**, select **Add project**, enter its title and service, then upload a project photo. Add a before photo to display a side-by-side comparison. A location and caption are optional. The gallery starts with four labeled illustrations you can replace or remove.
 
 The quote form opens a pre-filled message in WhatsApp so visitors can review and send it. The site uses the WhatsApp number already supplied in the static website.
@@ -33,7 +35,7 @@ Set these values in `.env.local` and restart the server.
 
 Each service can be enabled independently. Blank values use local storage. Existing local uploads keep their local URLs, so retain the original media directory if you move an existing site.
 
-Prisma uses the direct Neon endpoint for migration commands and the configured `DATABASE_URL` for the app. Set `DIRECT_URL` to override the migration connection. The existing First Arch Neon database uses the `0_cms_baseline` migration. Use `npm run db:status` to check the schema history and `npm run db:migrate` to apply future migrations.
+Prisma uses the direct Neon endpoint for migration commands and the configured `DATABASE_URL` for the app. Set `DIRECT_URL` to override the migration connection. Run `npm run db:migrate` to apply the CMS migrations, including `1_cms_auth` for password changes. Use `npm run db:status` to check the schema history.
 
 ## Production
 

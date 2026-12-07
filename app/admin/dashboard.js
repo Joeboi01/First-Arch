@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import {
   ArrowRight, ArrowUpRight, Building2, CircleHelp, ClipboardList, Globe2, Images,
-  LayoutDashboard, LogOut, MessageSquareQuote, MoreHorizontal, Newspaper, Upload,
+  LayoutDashboard, LogOut, MessageSquareQuote, MoreHorizontal, Newspaper, Settings, Upload,
 } from 'lucide-react';
 import { logout } from './actions';
 
@@ -17,10 +17,11 @@ export const adminViews = {
   clients: { label: 'Past clients', title: 'Past clients & logos', Icon: Building2, groups: ['clients'], description: 'Add client names, logos and website links.' },
   posts: { label: 'Blog posts', title: 'Blog posts', Icon: Newspaper, groups: ['posts'], description: 'Edit cleaning articles, summaries and cover images.' },
   faq: { label: 'FAQs', title: 'Frequently asked questions', Icon: CircleHelp, groups: ['faq'], description: 'Update the answers customers see on the homepage.' },
+  settings: { label: 'Settings', title: 'Settings', Icon: Settings, groups: [], description: 'Manage your admin sign-in.' },
 };
 
 const mobileViews = ['dashboard', 'website', 'services', 'gallery'];
-const additionalViews = ['testimonials', 'clients', 'posts', 'faq'];
+const additionalViews = ['testimonials', 'clients', 'posts', 'faq', 'settings'];
 const dashboardCounts = ['services', 'gallery', 'testimonials', 'posts'];
 
 export function AdminBrand({ onSelect }) {

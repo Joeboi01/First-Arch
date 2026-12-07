@@ -16,3 +16,10 @@ model CmsContent {
 
   @@map("first_arch_cms_content")
 }
+
+model CmsAuth {
+  singleton    Boolean @id(map: "first_arch_cms_auth_pkey") @default(true)
+  passwordHash String  @map("password_hash")
+
+  @@map("first_arch_cms_auth")
+}

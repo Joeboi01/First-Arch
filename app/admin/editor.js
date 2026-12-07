@@ -9,6 +9,7 @@ import { fieldGroups, fieldLimits, imageFieldTypes, imageSource, imageUploadLimi
 import { login, publish, uploadImage } from './actions';
 import { adminViews, AdminMobileNav, AdminSidebar, AdminTopbar, Dashboard } from './dashboard';
 import { SortableEntry, SortableList } from './sortable-list';
+import { PasswordSettings } from './password-settings';
 
 const entryId = Symbol('editor entry');
 
@@ -230,7 +231,7 @@ export function Editor({ initial }) {
           {uploadState.pending && <p className="admin-uploading" role="status">Uploading image…</p>}
           {uploadState.message && <p className="form-success" role="status">{uploadState.message}</p>}
         </div>
-        <form action={action} id="cms-editor" className="admin-editor" noValidate onSubmit={event => {
+        <form action={action} id="cms-editor" className="admin-editor" hidden={currentView === 'settings'} noValidate onSubmit={event => {
           if (busy || !dirty) event.preventDefault();
           else setUploadState({});
         }}>
@@ -243,6 +244,10 @@ export function Editor({ initial }) {
             </fieldset>
           </>}
         </form>
+        {currentView === 'settings' && <>
+          <div className="admin-page-heading"><h1>{view.title}</h1><p>{view.description}</p></div>
+          <PasswordSettings disabled={busy} />
+        </>}
       </main>
     </div>
     <AdminMobileNav current={currentView} onSelect={selectView} />
