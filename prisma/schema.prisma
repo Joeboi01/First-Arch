@@ -1,0 +1,18 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CmsContent {
+  singleton Boolean @id(map: "first_arch_cms_content_pkey") @default(true)
+  revision  Int
+  content   Json    @db.JsonB
+
+  @@map("first_arch_cms_content")
+}
